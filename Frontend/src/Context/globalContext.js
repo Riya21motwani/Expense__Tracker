@@ -43,6 +43,20 @@ export const GlobalProvider = ({ children }) => {
             })
         getExpenses()
     }
+    const categorizeExpense = async ({ title, description }) => {
+        const response = await axios.post(`${BASE_URL}categorize-expense`, { title, description })
+            .catch((err) => {
+                setError(err.response?.data?.message || 'Unable to categorize expense')
+            })
+        return response?.data
+    }
+    const parseNaturalLanguage = async (text) => {
+        const response = await axios.post(`${BASE_URL}parse-expense`, { text })
+            .catch((err) => {
+                setError(err.response?.data?.message || 'Unable to parse expense text')
+            })
+        return response?.data
+    }
     const getExpenses = async () => {
         const response = await axios.get(`${BASE_URL}get-expenses`)
         setExpenses(response.data)
@@ -80,6 +94,8 @@ export const GlobalProvider = ({ children }) => {
             deleteIncome,
             totalIncome,
             addExpense,
+            categorizeExpense,
+            parseNaturalLanguage,
             deleteExpense,
             getExpenses,
             totalExpenses,

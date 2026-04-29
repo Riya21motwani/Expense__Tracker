@@ -142,16 +142,23 @@ const IncomeItemStyled = styled.div`
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
             .text{
                 display: flex;
                 align-items: center;
                 gap: 1.5rem;
+                flex: 1 1 240px;
+                flex-wrap: wrap;
+                min-width: 0;
                 p{
                     display: flex;
                     align-items: center;
                     gap: 0.5rem;
                     color: var(--primary-color);
                     opacity: 0.8;
+                    min-width: 0;
+                    white-space: normal;
                 }
             }
         }

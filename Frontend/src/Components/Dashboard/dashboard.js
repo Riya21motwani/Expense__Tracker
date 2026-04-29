@@ -46,19 +46,19 @@ function Dashboard() {
                         <h2 className="salary-title">Min<span>Salary</span>Max</h2>
                         <div className="salary-item">
                             <p>
-                                ${Math.min(...incomes.map(item => item.amount))}
+                                ₹{Math.min(...incomes.map(item => item.amount))}
                             </p>
                             <p>
-                                ${Math.max(...incomes.map(item => item.amount))}
+                                ₹{Math.max(...incomes.map(item => item.amount))}
                             </p>
                         </div>
                         <h2 className="salary-title">Min<span>Expense</span>Max</h2>
                         <div className="salary-item">
                             <p>
-                                ${Math.min(...expenses.map(item => item.amount))}
+                                ₹{Math.min(...expenses.map(item => item.amount))}
                             </p>
                             <p>
-                                ${Math.max(...expenses.map(item => item.amount))}
+                                ₹{Math.max(...expenses.map(item => item.amount))}
                             </p>
                         </div>
                     </div>
@@ -71,33 +71,42 @@ function Dashboard() {
 const DashboardStyled = styled.div`
     .stats-con{
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: 3fr 2fr;
         gap: 2rem;
+        min-width: 0;
+        width: 100%;
         .chart-con{
-            grid-column: 1 / 4;
-            height: 400px;
+            grid-column: 1;
+            min-width: 0;
+            width: 100%;
             .amount-con{
                 display: grid;
-                grid-template-columns: repeat(4, 1fr);
-                gap: 2rem;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1.5rem;
                 margin-top: 2rem;
-                .income, .expense{
-                    grid-column: span 2;
-                }
+                min-width: 0;
+                width: 100%;
                 .income, .expense, .balance{
                     background: #FCF6F9;
                     border: 2px solid #FFFFFF;
                     box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.06);
                     border-radius: 20px;
                     padding: 1rem;
+                    min-width: 0;
+                    width: 100%;
                     p{
-                        font-size: 2.5rem;
+                        font-size: 2rem;
                         font-weight: 700;
+                        overflow-wrap: break-word;
+                        word-break: break-word;
+                        white-space: normal;
+                        min-width: 0;
+                        margin: 0;
                     }
                 }
 
                 .balance{
-                    grid-column: 2 / 4;
+                    grid-column: 1 / -1;
                     display: flex;
                     flex-direction: column;
                     justify-content: center;
@@ -105,24 +114,28 @@ const DashboardStyled = styled.div`
                     p{
                         color: var(--color-green);
                         opacity: 0.6;
-                        font-size: 3rem;
+                        font-size: 2.2rem;
                     }
                 }
             }
         }
 
         .history-con{
-            grid-column: 4 / -1;
+            grid-column: 2;
+            min-width: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
             h2{
-                margin: 1rem 0;
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
+                margin: 0;
+                font-size: 1.8rem;
+                line-height: 1.2;
             }
             .salary-title{
-                font-size: 1.2rem;
+                font-size: 1.1rem;
                 span{
-                    font-size: 1.8rem;
+                    font-size: 1.4rem;
                 }
             }
             .salary-item{
@@ -134,11 +147,129 @@ const DashboardStyled = styled.div`
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
+                gap: 1rem;
+                min-width: 0;
+                flex-wrap: wrap;
+                width: 100%;
                 p{
                     font-weight: 600;
-                    font-size: 1.6rem;
+                    font-size: 1.4rem;
+                    white-space: normal;
+                    word-break: break-word;
+                    min-width: 0;
+                    margin: 0;
+                    flex: 1 1 45%;
                 }
             }
+        }
+    }
+
+    @media screen and (max-width: 1024px) {
+        .stats-con {
+            grid-template-columns: 1fr;
+        }
+
+        .chart-con,
+        .history-con {
+            grid-column: auto;
+            width: 100%;
+        }
+
+        .amount-con {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .income, .expense, .balance {
+            padding: 0.9rem;
+        }
+
+        .income, .expense, .balance p {
+            font-size: 1.75rem;
+        }
+
+        .balance p {
+            font-size: 1.9rem;
+        }
+
+        .salary-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+            width: 100%;
+        }
+
+        .salary-item p {
+            font-size: 1.2rem;
+            flex: 1 1 100%;
+        }
+
+        .salary-title {
+            font-size: 1rem;
+        }
+
+        .salary-title span {
+            font-size: 1.3rem;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        .income, .expense, .balance {
+            padding: 0.8rem;
+        }
+
+        .income, .expense, .balance p {
+            font-size: 1.45rem;
+        }
+
+        .balance p {
+            font-size: 1.7rem;
+        }
+
+        .history-con {
+            gap: 1rem;
+        }
+
+        .salary-item {
+            padding: 0.85rem;
+        }
+
+        .salary-item p {
+            font-size: 1rem;
+        }
+
+        .history-con h2 {
+            font-size: 1.4rem;
+        }
+    }
+
+    @media screen and (max-width: 600px) {
+        .stats-con {
+            gap: 1rem;
+        }
+
+        .income, .expense, .balance {
+            padding: 0.75rem;
+        }
+
+        .income, .expense, .balance p {
+            font-size: 1.25rem;
+        }
+
+        .balance p {
+            font-size: 1.5rem;
+        }
+
+        .salary-item {
+            padding: 0.8rem;
+        }
+
+        .salary-item p {
+            font-size: 0.95rem;
+        }
+
+        .history-con h2 {
+            font-size: 1.2rem;
         }
     }
 `;

@@ -46,18 +46,36 @@ function App(){
 }
 
 const AppStyled=styled.div`
-    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    height: auto;
     background-image: url(${props => props.bg});
-    position:relative;
+    position: relative;
+    min-width: 0;
+
     main{
-        flex: 1;
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
         background: rgba(252, 246, 249, 0.78);
         border: 3px solid #FFFFFF;
         backdrop-filter: blur(4.5px);
         border-radius: 32px;
         overflow-x: hidden;
+        box-sizing: border-box;
         &::-webkit-scrollbar{
             width: 0;
+        }
+    }
+
+    @media screen and (max-width: 900px) {
+        padding-bottom: 2rem;
+
+        main {
+            border-radius: 24px;
+            margin-top: 0;
+            min-height: auto;
         }
     }
 `;

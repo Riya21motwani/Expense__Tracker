@@ -16,7 +16,7 @@ function Incomes() {
             <InnerLayout>
                 <h1>Incomes</h1>
                 <h2 className="total-income">
-                    Total Income:<span>${totalIncome()}</span>
+                    Total Income:<span>₹{totalIncome()}</span>
                 </h2>
                 <div className="income-content">
                     <div className="form-container">
@@ -69,8 +69,15 @@ const IncomesStyled = styled.div`
     .income-content{
         display: flex;
         gap: 2rem;
+        flex-wrap: wrap;
+        width: 100%;
+        min-width: 0;
+        .form-container,
         .incomes{
-            flex: 1;
+            flex: 1 1 340px;
+            min-width: 0;
+            width: 100%;
+            max-width: 100%;
         }
     }
 `;

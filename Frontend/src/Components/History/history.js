@@ -40,8 +40,10 @@ const HistoryStyled = styled.div`
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    min-width: 0;
 
     .history-item{
+        width: 100%;
         background: #FCF6F9;
         border: 2px solid #FFFFFF;
         box-shadow: 0px 1px 15px rgba(0, 0, 0, 0.06);
@@ -50,6 +52,27 @@ const HistoryStyled = styled.div`
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        min-width: 0;
+        p{
+            margin: 0;
+            white-space: normal;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            flex: 1 1 100%;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        .history-item{
+            padding: 0.8rem;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .history-item p {
+            font-size: 1rem;
+        }
     }
 `;
 

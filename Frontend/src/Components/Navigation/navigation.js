@@ -1,6 +1,6 @@
 import React from 'react';
 import styled from "styled-components";
-import avatar from "../../img/avatar.png"
+import logo from "../../img/logo.png"
 import {menuItems} from "../../Utils/menuitems";
 import {signout} from "../../Utils/icons";
 
@@ -9,10 +9,10 @@ function Navigation({ active, setActive }) {
     return (
         <NavStyled>
             <div className="user-con">
-                <img src={avatar} alt="avatar" />
+                <img src={logo} alt="Expense Tracker Logo" />
                 <div className="text">
-                    <h2>Johnny</h2>
-                    <p>Your Money</p>
+                    <h2>Expense Tracker</h2>
+                    <p>Track Your Money</p>
                 </div>
             </div>
             <ul className="menu-items">
@@ -38,7 +38,9 @@ function Navigation({ active, setActive }) {
 
 const NavStyled = styled.nav`
     padding: 2rem 1.5rem;
-    width: 374px;
+    width: 100%;
+    max-width: 374px;
+    min-width: 0;
     height: 100%;
     background: rgba(252, 246, 249, 0.78);
     border: 3px solid #FFFFFF;
@@ -48,6 +50,56 @@ const NavStyled = styled.nav`
     flex-direction: column;
     justify-content: space-between;
     gap: 2rem;
+    box-sizing: border-box;
+    flex-shrink: 0;
+
+    @media screen and (max-width: 900px) {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        padding: 1.25rem 1rem;
+        border-radius: 24px;
+
+        .user-con{
+            height: auto;
+        }
+
+        img{
+            max-width: 100%;
+            height: auto;
+        }
+
+        .menu-items li{
+            padding-left: 0.75rem;
+            grid-template-columns: 40px auto;
+        }
+    }
+
+    @media screen and (max-width: 600px) {
+        width: 100%;
+        padding: 1rem 0.75rem;
+        border-radius: 20px;
+
+        .user-con{
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .user-con img{
+            width: 60px;
+            height: 60px;
+        }
+
+        .menu-items li{
+            padding-left: 0.5rem;
+            grid-template-columns: 32px auto;
+        }
+
+        .menu-items li i{
+            font-size: 1.2rem;
+        }
+    }
+
     .user-con{
         height: 100px;
         display: flex;
@@ -56,8 +108,8 @@ const NavStyled = styled.nav`
         img{
             width: 80px;
             height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
+            border-radius: 8px;
+            object-fit: contain;
             background: #fcf6f9;
             border: 2px solid #FFFFFF;
             padding: .2rem;
